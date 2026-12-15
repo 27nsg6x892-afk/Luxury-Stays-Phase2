@@ -13,6 +13,7 @@ const announcement = document.querySelector('[data-announcement]');
 const grid = document.querySelector('[data-hotel-grid]');
 let stay = readStay();
 const hotelById = new Map();
+let catalogIds;
 
 function updateTheme() {
   themeSwitch.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
@@ -43,9 +44,21 @@ function updateLinks() {
   }
 }
 
+export function favoriteCount() {
+  const favorites = getFavorites();
+  if (!favorites.size) return '0';
+  if (!catalogIds) return '—';
+  let count = 0;
+  for (const id of favorites) {
+    if (catalogIds.has(id)) count++;
+  }
+  return String(count);
+}
+
 function updateFavoriteButtons() {
   const favorites = getFavorites();
-  for (const counter of document.querySelectorAll('[data-favorite-count]')) counter.textContent = favorites.size;
+  const count = favoriteCount();
+  for (const counter of document.querySelectorAll('[data-favorite-count]')) counter.textContent = count;
   for (const button of document.querySelectorAll('[data-save-id]')) {
     const hotel = hotelById.get(button.dataset.saveId);
     if (!hotel) continue;
@@ -294,30 +307,70 @@ function initFavorites() {
   }
   renderSaved();
   onFavoritesChange(renderSaved);
+  return renderSaved;
 }
 
+
+function rememberCatalog(hotels) {
+  // A filtered search or individual hotel response cannot validate the full shortlist.
+  catalogIds = new Set(hotels.map(hotel => hotel.id));
+  if (page === 'favorites') hotelById.clear();
+  for (const hotel of hotels) hotelById.set(hotel.id, hotel);
+}
+
+function refreshFavoriteCatalog(render) {
+  let refreshing = false;
+  async function refresh() {
+    if (refreshing) return;
+    refreshing = true;
+    try {
+      rememberCatalog(await loadHotels());
+      render();
+    } catch {
+      // Keep the last verified catalog until the next successful read.
+    } finally {
+      refreshing = false;
+    }
+  }
+  onFavoritesChange(refresh);
+  window.addEventListener('focus', refresh);
+}
 
 async function startCatalog() {
   saveStay(stay);
   updateLinks();
   updateFavoriteButtons();
   initAccountNav();
-  if (page === 'hotel') {
-    const hotel = await initHotel(stay, nextStay => { stay = nextStay; saveStay(stay); updateLinks(); });
-    if (hotel) hotelById.set(hotel.id, hotel);
-    updateFavoriteButtons();
-  }
   if (page !== 'explore' && page !== 'favorites') {
     onFavoritesChange(updateFavoriteButtons);
+    if (page === 'hotel') {
+      const hotel = await initHotel(stay, nextStay => { stay = nextStay; saveStay(stay); updateLinks(); });
+      if (hotel) hotelById.set(hotel.id, hotel);
+      updateFavoriteButtons();
+    }
+    if (document.querySelector('[data-favorite-count]')) {
+      try {
+        rememberCatalog(await loadHotels());
+        updateFavoriteButtons();
+      } catch {
+        // Leave the badge unverified if the catalog is unavailable.
+      }
+      refreshFavoriteCatalog(updateFavoriteButtons);
+    }
     return;
   }
   showHotelStatus('Loading the hotel catalog…');
   try {
     const hotels = await loadHotels();
-    for (const hotel of hotels) hotelById.set(hotel.id, hotel);
+    rememberCatalog(hotels);
+    updateFavoriteButtons();
     showHotelStatus();
-    if (page === 'explore') initExplore(hotels);
-    else initFavorites();
+    if (page === 'explore') {
+      initExplore(hotels);
+      refreshFavoriteCatalog(updateFavoriteButtons);
+    } else {
+      refreshFavoriteCatalog(initFavorites());
+    }
   } catch {
     showHotelStatus('We could not load the hotel catalog. Check that the server is running.', true);
   }

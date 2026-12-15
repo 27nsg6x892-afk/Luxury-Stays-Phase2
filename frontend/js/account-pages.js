@@ -1,5 +1,6 @@
+import { favoriteCount } from './catalog.js';
 import { demoEmail, intendedPage, loginDemo, logoutDemo, registerDemo, resetProfile, saveProfile, travelPreferences } from './demo-auth.js';
-import { clearFavorites, getFavorites, onFavoritesChange } from './catalog-storage.js';
+import { clearFavorites, onFavoritesChange } from './catalog-storage.js';
 import { listReservations, reservationGroup } from './reservation-storage.js';
 import { node } from './catalog-ui.js';
 import { feedback, message, openProtected } from './account-ui.js';
@@ -72,10 +73,12 @@ function initProfile(user) {
       ['Upcoming stays', counts.upcoming],
       ['Past stays', counts.past],
       ['Cancelled stays', counts.cancelled],
-      ['Favorites', getFavorites().size],
+      ['Favorites', favoriteCount()],
     ]) {
       const line = node('div');
-      line.append(node('dt', key), node('dd', loaded || key === 'Favorites' ? String(value) : 'Unavailable'));
+      const count = node('dd', loaded || key === 'Favorites' ? String(value) : 'Unavailable');
+      if (key === 'Favorites') count.dataset.favoriteCount = '';
+      line.append(node('dt', key), count);
       target.append(line);
     }
   }
