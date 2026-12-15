@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find answers about Luxury Stays demonstration bookings, accounts, and support.">
+  <title>Help Center | Luxury Stays</title>
+  <link rel="icon" href="../assets/icons/catalog-mark.svg" type="image/svg+xml">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/catalog.css">
+  <script type="module" src="../js/catalog.js"></script>
+  <link rel="stylesheet" href="../css/support.css">
+  <script type="module" src="../js/support.js"></script>
+</head>
+<body data-page="help">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="catalog-brand" href="../index.html" aria-label="Luxury Stays home">
+        <svg aria-hidden="true"><use href="../assets/icons/catalog.svg#spark"/></svg> Luxury<span>Stays</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="explore.html" data-catalog-link="explore.html">Explore Hotels</a>
+        <a class="favorites-nav" href="favorites.html" data-catalog-link="favorites.html">
+          <svg aria-hidden="true"><use href="../assets/icons/catalog.svg#heart"/></svg><span>Favorites</span><span class="nav-count" data-favorite-count>0</span>
+        </a>
+      </nav>
+      <button class="theme-switch" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg class="moon" aria-hidden="true"><use href="../assets/icons/home.svg#moon"/></svg>
+        <svg class="sun" aria-hidden="true"><use href="../assets/icons/home.svg#sun"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="support-hero help-hero" aria-labelledby="help-title">
+      <div class="wrap support-intro">
+        <p class="eyebrow"><span></span> GUEST RELATIONS</p>
+        <h1 id="help-title">Help Center</h1>
+        <p>Find answers about your stay, checkout, or Luxury Stays demo account.</p>
+      </div>
+    </section>
+    <div class="wrap support-content help-layout">
+      <section class="support-panel help-topics" aria-labelledby="topic-title">
+        <h2 id="topic-title">Browse topics</h2>
+        <div class="topic-buttons" id="faq-categories">
+          <button class="topic-button" type="button" data-category="all" aria-pressed="true">All questions</button>
+          <button class="topic-button" type="button" data-category="booking" aria-pressed="false">Booking and reservations</button>
+          <button class="topic-button" type="button" data-category="payment" aria-pressed="false">Payment and pricing</button>
+          <button class="topic-button" type="button" data-category="changes" aria-pressed="false">Modification and cancellation</button>
+          <button class="topic-button" type="button" data-category="facilities" aria-pressed="false">Hotel facilities</button>
+          <button class="topic-button" type="button" data-category="account" aria-pressed="false">Account management</button>
+          <button class="topic-button" type="button" data-category="general" aria-pressed="false">General questions</button>
+        </div>
+        <a class="action secondary" href="contact.html">Contact support <span aria-hidden="true">→</span></a>
+      </section>
+      <section class="support-panel faq-panel" aria-labelledby="questions-title">
+        <h2 id="questions-title">Frequently asked questions</h2>
+        <label class="faq-search" for="faq-search">Search questions and answers
+          <input type="search" id="faq-search" placeholder="Try “booking reference”">
+        </label>
+        <p id="faq-count" role="status"></p>
+        <div class="support-faq">
+          <details data-topic="booking">
+            <summary>How do I make a demonstration booking?</summary>
+            <p>Open Explore Hotels, choose a property and an available room, and complete the four checkout steps with fictional details. Confirmation gives you a reference and a printable summary.</p>
+          </details>
+          <details data-topic="booking">
+            <summary>Can I book without an account?</summary>
+            <p>Yes. Keep the booking reference and confirmation in the same browser. To add it to a demo account, sign in, open My Reservations and explicitly link the guest booking by its reference.</p>
+          </details>
+          <details data-topic="payment">
+            <summary>Will I be charged or asked for card details?</summary>
+            <p>No. All payment options are simulated. Checkout does not collect card or bank details.</p>
+          </details>
+          <details data-topic="payment">
+            <summary>How does Luxury Stays calculate my total?</summary>
+            <p>Checkout multiplies the room rate by the number of nights and adds any selected extras. Eligible demo discounts reduce the room subtotal. The 8% demo tax and 3% service fee apply after extras and discounts.</p>
+          </details>
+          <details data-topic="changes">
+            <summary>Can I modify my room or dates?</summary>
+            <p>In My Reservations, open an upcoming confirmed reservation before its check-in date. You can change dates, guests or room type, subject to the simulated availability and room capacity. The total is recalculated.</p>
+          </details>
+          <details data-topic="changes">
+            <summary>What happens if I cancel?</summary>
+            <p>Eligible upcoming reservations can be cancelled before the check-in date from My Reservations. Cancelled bookings stay in your history. No real payment or refund occurs.</p>
+          </details>
+          <details data-topic="facilities">
+            <summary>Where do I check the facilities at a property?</summary>
+            <p>Open Hotel Details to see its listed amenities, room features and policies. Use the facilities filter in Explore Hotels to narrow your results.</p>
+          </details>
+          <details data-topic="facilities">
+            <summary>Do all properties have the same room capacity?</summary>
+            <p>No. Each room lists its own guest limit. The booking flow checks your total number of adults and children against that limit.</p>
+          </details>
+          <details data-topic="account">
+            <summary>Do I need a password to sign in?</summary>
+            <p>No. Register with a fictional example-domain email or use the quick demo account. The site never asks for a password and does not send recovery emails.</p>
+          </details>
+          <details data-topic="account">
+            <summary>Why might my reservations or favorites look different?</summary>
+            <p>Signed-in reservations and favorites are scoped to the active demo account. Guest favorites have a separate list, and guest reservations must be linked individually. All records are stored in the current browser.</p>
+          </details>
+          <details data-topic="general">
+            <summary>Are these real hotels or customer support requests?</summary>
+            <p>The catalog, stays and support service are fictional. A support request is stored in your browser and has no delivery or reply workflow.</p>
+          </details>
+          <details data-topic="general">
+            <summary>Can I print my booking summary?</summary>
+            <p>Yes. Open Booking Confirmation or use Print Booking Summary in My Reservations. Your browser opens the print dialog, where you can print or save a PDF.</p>
+          </details>
+        </div>
+        <div class="empty-state" id="faq-empty" hidden>
+          <h3>No questions found</h3>
+          <p>Try a different search or browse all questions.</p>
+          <button class="action secondary" id="clear-faq" type="button">Clear filters</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="catalog-footer">
+    <div class="wrap footer-inner">
+      <a class="catalog-brand" href="../index.html">Luxury<span>Stays</span></a>
+      <p>Coursework demonstration. Properties, reviews, rates and availability are fictional. Photos are illustrative.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="explore.html" data-catalog-link="explore.html">Explore Hotels <span aria-hidden="true">↗</span></a>
+        <a href="help.html">Help Center</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+    </div>
+  </footer>
+  <p class="sr-only" data-announcement role="status"></p>
+</body>
+</html>

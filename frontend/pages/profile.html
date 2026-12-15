@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find a luxury hotel, private villa or island retreat in the Luxury Stays demonstration catalog.">
+  <title>User Profile | Luxury Stays</title>
+  <link rel="icon" href="../assets/icons/catalog-mark.svg" type="image/svg+xml">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/catalog.css">
+  <link rel="stylesheet" href="../css/account.css">
+  <script type="module" src="../js/catalog.js"></script>
+  <script type="module" src="../js/account-pages.js"></script>
+</head>
+<body data-page="profile">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="catalog-brand" href="../index.html" aria-label="Luxury Stays home">
+        <svg aria-hidden="true"><use href="../assets/icons/catalog.svg#spark"/></svg> Luxury<span>Stays</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="explore.html" data-catalog-link="explore.html">Explore Hotels</a>
+        <a class="favorites-nav" href="favorites.html" data-catalog-link="favorites.html">
+          <svg aria-hidden="true"><use href="../assets/icons/catalog.svg#heart"/></svg><span>Favorites</span><span class="nav-count" data-favorite-count>0</span>
+        </a>
+      </nav>
+      <button class="theme-switch" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg class="moon" aria-hidden="true"><use href="../assets/icons/home.svg#moon"/></svg>
+        <svg class="sun" aria-hidden="true"><use href="../assets/icons/home.svg#sun"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+<div class="wrap account-page" data-protected hidden>
+  <header class="account-banner"><div class="account-avatar" data-initials aria-hidden="true"></div><div><p class="eyebrow">YOUR ACCOUNT</p><h1 data-profile-title></h1><p data-member></p></div></header>
+  <div class="account-layout">
+    <aside class="account-panel"><h2>Travel overview</h2><dl class="account-stats" data-stats></dl><div class="account-actions"><a class="action primary" href="reservations.html">My Reservations</a><a class="action secondary" href="favorites.html">Favorites</a><button class="text-action" id="profile-logout" type="button">Log out</button></div></aside>
+    <section class="account-panel"><h2>Personal information</h2><p>Your fictional profile is stored on this browser.</p>
+      <form id="profile-form" autocomplete="off"><div class="account-fields"><label>First name<input name="firstName" required maxlength="55"></label><label>Last name<input name="lastName" required maxlength="55"></label><label>Country<input name="country" required maxlength="55"></label><label>Demo email<input name="email" readonly></label><label>Fictional phone (optional)<input name="phone" type="tel" maxlength="22" placeholder="+1 202-555-0142"></label><label>Travel preference<select name="preference"><option value="">No preference</option></select></label></div>
+      <label class="theme-field">Theme on this browser<select id="profile-theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      <p class="form-error" data-error role="alert" hidden></p><div class="account-actions"><button class="action primary" type="submit">Save profile</button><button class="text-action" id="reset-profile" type="button">Reset demo data</button></div></form>
+    </section>
+  </div>
+  <dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">Reset demo account data?</h2><p>This restores your original profile, clears this account’s favorites, and resets the browser theme to Light. Reservations remain in your history.</p><form method="dialog"><button class="action secondary" value="keep">Keep my data</button><button class="action primary" value="reset">Reset demo data</button></form></dialog>
+</div>
+  <div class="toast" role="status" hidden data-toast></div>
+  </main>
+  <footer class="catalog-footer">
+    <div class="wrap footer-inner">
+      <a class="catalog-brand" href="../index.html">Luxury<span>Stays</span></a>
+      <p>Coursework demonstration. Properties, reviews, rates and availability are fictional. Photos are illustrative.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="explore.html" data-catalog-link="explore.html">Explore Hotels <span aria-hidden="true">↗</span></a>
+        <a href="help.html">Help Center</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+    </div>
+  </footer>
+  <p class="sr-only" data-announcement role="status"></p>
+</body>
+</html>

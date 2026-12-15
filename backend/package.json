@@ -1,0 +1,19 @@
+{
+  "name": "luxury-stays-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Express and MongoDB foundation for Luxury Stays",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "seed": "node seed.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.3.0",
+    "mongoose": "9.13.5"
+  }
+}

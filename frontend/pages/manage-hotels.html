@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manage the fictional Luxury Stays hotel catalog for the university demonstration.">
+  <title>Manage Hotels | Luxury Stays</title>
+  <link rel="icon" href="../assets/icons/catalog-mark.svg" type="image/svg+xml">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/catalog.css">
+  <link rel="stylesheet" href="../css/manage-hotels.css">
+  <script type="module" src="../js/catalog.js"></script>
+  <script type="module" src="../js/manage-hotels.js"></script>
+</head>
+<body data-page="manage-hotels">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="catalog-brand" href="../index.html" aria-label="Luxury Stays home">
+        <svg aria-hidden="true"><use href="../assets/icons/catalog.svg#spark"/></svg> Luxury<span>Stays</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="explore.html" data-catalog-link="explore.html">Explore Hotels</a>
+        <a href="manage-hotels.html" aria-current="page">Manage Hotels</a>
+      </nav>
+      <button class="theme-switch" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg class="moon" aria-hidden="true"><use href="../assets/icons/home.svg#moon"/></svg>
+        <svg class="sun" aria-hidden="true"><use href="../assets/icons/home.svg#sun"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="manage-hero" aria-labelledby="manage-title">
+      <div class="wrap manage-heading">
+        <div>
+          <h1 id="manage-title">Manage Hotels</h1>
+          <p>University demonstration. Changes apply to the fictional catalog on this local server.</p>
+        </div>
+        <button class="action primary" id="add-hotel" type="button">Add Hotel</button>
+      </div>
+    </section>
+
+    <div class="wrap manage-main">
+      <section id="hotel-editor" class="manage-panel" aria-labelledby="editor-title" hidden>
+        <h2 id="editor-title" tabindex="-1">Add Hotel</h2>
+        <form id="hotel-form" class="manage-form">
+          <fieldset class="editor-fields">
+            <legend class="sr-only">Hotel form</legend>
+            <div class="manage-fields">
+              <label>Hotel name<input name="name" maxlength="100" required></label>
+              <label>Hotel ID<input name="legacyId" maxlength="80" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" aria-describedby="hotel-id-help" required><small id="hotel-id-help">Use lowercase letters, digits and hyphens.</small></label>
+              <label>Destination<input name="destination" maxlength="100" required></label>
+              <label>Country<input name="country" maxlength="100" required></label>
+              <label>Property type<input name="type" maxlength="60" list="property-types" required></label>
+              <label>Hotel image<select name="hotelImage" required></select></label>
+              <label>Nightly price (<span id="hotel-currency">USD</span>)<input name="pricePerNight" type="number" min="0" step=".01" required></label>
+              <label>Rating out of 5<input name="rating" type="number" min="0" max="5" step=".01" required></label>
+              <label>Review count<input name="reviewCount" type="number" min="0" step="1" required></label>
+              <label>Amenities (comma-separated)<input name="amenities" maxlength="300"></label>
+              <label class="field-wide">Short description<input name="shortDescription" maxlength="200" required></label>
+              <label class="field-wide">Description<textarea name="description" rows="3" maxlength="1200" required></textarea></label>
+            </div>
+            <datalist id="property-types"><option value="Hotel"><option value="Boutique hotel"><option value="Resort"><option value="Villa"></datalist>
+
+            <fieldset class="editor-group">
+              <legend>Policies and availability</legend>
+              <div class="manage-fields">
+                <label>Check-in time<input name="checkIn" type="time" required></label>
+                <label>Check-out time<input name="checkOut" type="time" required></label>
+                <label>Cancellation policy<input name="cancellation" maxlength="250" required></label>
+                <label>Pet policy<input name="pets" maxlength="150" required></label>
+                <label>Smoking policy<input name="smoking" maxlength="150" required></label>
+                <label class="manage-check"><input name="acceptingStays" type="checkbox"> Accepting demo stays</label>
+              </div>
+            </fieldset>
+            <fieldset class="editor-group">
+              <legend>Room types</legend>
+              <div id="room-fields"></div>
+              <button class="action secondary" id="add-room" type="button">Add Room Type</button>
+            </fieldset>
+            <p id="editor-error" class="manage-error" role="alert" tabindex="-1" hidden></p>
+            <div class="manage-actions">
+              <button class="action primary" type="submit">Save Hotel</button>
+              <button class="action secondary" id="cancel-edit" type="button">Cancel</button>
+            </div>
+          </fieldset>
+        </form>
+      </section>
+
+      <section aria-labelledby="inventory-title">
+        <div class="manage-tools">
+          <div>
+            <h2 id="inventory-title" tabindex="-1">Hotel catalog</h2>
+            <p id="hotel-count" role="status"></p>
+          </div>
+          <div class="manage-filters">
+            <label>Search hotels<input id="hotel-search" type="search" placeholder="Name, destination or country"></label>
+            <label>Destination<select id="hotel-destination"><option value="">All destinations</option></select></label>
+          </div>
+        </div>
+        <div id="manage-feedback" class="manage-feedback">
+          <p id="manage-status" role="status"></p>
+          <p id="manage-error" class="manage-error" role="alert"></p>
+          <button class="action secondary" id="retry-hotels" type="button" hidden>Reload catalog</button>
+        </div>
+        <div id="manage-empty" class="empty-state" hidden>
+          <h3 id="manage-empty-title">No hotels in the catalog</h3>
+          <p id="manage-empty-text">Add a property to start the collection.</p>
+        </div>
+        <ul id="managed-hotels" class="managed-hotels" aria-label="Hotels"></ul>
+      </section>
+    </div>
+  </main>
+  <footer class="catalog-footer">
+    <div class="wrap footer-inner">
+      <a class="catalog-brand" href="../index.html">Luxury<span>Stays</span></a>
+      <p>Fictional properties, rates and availability for coursework.</p>
+      <nav class="footer-links" aria-label="Footer"><a href="explore.html">Explore Hotels</a><a href="help.html">Help Center</a></nav>
+    </div>
+  </footer>
+
+  <template id="room-template">
+    <fieldset class="manage-room">
+      <legend>Room type</legend>
+      <div class="manage-fields">
+        <label>Room name<input name="roomName" maxlength="100" required></label>
+        <label>Room ID<input name="roomId" maxlength="80" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" placeholder="e.g. courtyard-suite" required></label>
+        <label>Room category<input name="roomType" maxlength="60" required></label>
+        <label>Beds<input name="beds" maxlength="100" required></label>
+        <label>Room nightly price<input name="roomPrice" type="number" min="0" step=".01" required></label>
+        <label>Maximum guests<input name="roomCapacity" type="number" min="1" step="1" required></label>
+        <label>Room image<select name="roomImage" required></select></label>
+        <label>Room amenities (comma-separated)<input name="roomAmenities" maxlength="300"></label>
+        <label class="field-wide">Room description<textarea name="roomDescription" rows="2" maxlength="500" required></textarea></label>
+      </div>
+      <button class="action secondary remove-room" type="button">Remove Room Type</button>
+    </fieldset>
+  </template>
+
+  <dialog id="delete-hotel" class="manage-panel" aria-labelledby="delete-title" aria-describedby="delete-description">
+    <h2 id="delete-title">Delete hotel?</h2>
+    <p id="delete-description"></p>
+    <form method="dialog" class="manage-actions">
+      <button class="action secondary" value="cancel" autofocus>Keep Hotel</button>
+      <button class="action primary" value="delete">Delete Hotel</button>
+    </form>
+  </dialog>
+</body>
+</html>

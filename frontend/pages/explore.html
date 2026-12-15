@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find a luxury hotel, private villa or island retreat in the Luxury Stays demonstration catalog.">
+  <title>Explore Hotels | Luxury Stays</title>
+  <link rel="icon" href="../assets/icons/catalog-mark.svg" type="image/svg+xml">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/catalog.css">
+  <script type="module" src="../js/catalog.js"></script>
+</head>
+<body data-page="explore">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="catalog-brand" href="../index.html" aria-label="Luxury Stays home">
+        <svg aria-hidden="true"><use href="../assets/icons/catalog.svg#spark"/></svg> Luxury<span>Stays</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="explore.html" data-catalog-link="explore.html" aria-current="page">Explore Hotels</a>
+        <a class="favorites-nav" href="favorites.html" data-catalog-link="favorites.html">
+          <svg aria-hidden="true"><use href="../assets/icons/catalog.svg#heart"/></svg><span>Favorites</span><span class="nav-count" data-favorite-count>0</span>
+        </a>
+      </nav>
+      <button class="theme-switch" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg class="moon" aria-hidden="true"><use href="../assets/icons/home.svg#moon"/></svg>
+        <svg class="sun" aria-hidden="true"><use href="../assets/icons/home.svg#sun"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap hotel-load-status" data-hotel-status hidden><span role="status"></span> <button class="action secondary" type="button" hidden>Retry</button></div>
+    <section class="explore-hero" aria-labelledby="explore-title">
+      <div class="wrap hero-content">
+        <p class="eyebrow"><span></span> THE HOTEL COLLECTION</p>
+        <h1 id="explore-title">Extraordinary stays,<br><em>beautifully found.</em></h1>
+        <p>Discover courtyard riads, lakeside villas, and secluded island retreats.</p>
+      </div>
+    </section>
+
+    <div class="wrap search-area">
+      <form id="stay-search" class="stay-search" aria-label="Search for a stay" novalidate>
+        <div class="search-fields">
+          <label class="destination-field">Destination<input name="destination" list="destinations" maxlength="80" placeholder="Where to?" autocomplete="off"><datalist id="destinations"></datalist></label>
+          <label>Check-in<input type="date" name="checkIn" aria-describedby="search-error"></label>
+          <label>Check-out<input type="date" name="checkOut" aria-describedby="search-error"></label>
+          <label>Adults<select name="adults"><option value="1">1 adult</option><option value="2" selected>2 adults</option><option value="3">3 adults</option><option value="4">4 adults</option><option value="5">5 adults</option><option value="6">6 adults</option></select></label>
+          <label>Children<select name="children"><option value="0">0 children</option><option value="1">1 child</option><option value="2">2 children</option><option value="3">3 children</option><option value="4">4 children</option><option value="5">5 children</option></select></label>
+          <button class="action primary search-button" type="submit"><svg aria-hidden="true"><use href="../assets/icons/catalog.svg#search"/></svg> Search stays</button>
+        </div>
+        <p id="search-error" class="form-error" role="alert" hidden></p>
+      </form>
+      <div class="destination-shortcuts" aria-label="Popular destinations"><span>Discover</span><div data-destinations></div></div>
+    </div>
+
+    <section class="wrap catalog-section" aria-labelledby="results-title">
+      <div class="results-header">
+        <div><h2 id="results-title">Find your next stay</h2><p id="results-count" role="status"></p><p class="catalog-disclosure">Fictional properties · Sample reviews, rates and availability</p></div>
+        <div class="results-actions"><button type="button" class="action secondary filter-toggle" aria-expanded="false" aria-controls="advanced-filters"><svg aria-hidden="true"><use href="../assets/icons/catalog.svg#sliders"/></svg> Filters</button><label class="sort-label">Sort by <select id="sort-order"><option value="recommended">Recommended</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option><option value="rating">Highest Rating</option></select></label></div>
+      </div>
+      <div class="discovery-layout">
+        <aside class="filter-panel" id="advanced-filters" aria-labelledby="filter-title" data-mobile-open="false">
+          <div class="filter-header"><h3 id="filter-title"><svg aria-hidden="true"><use href="../assets/icons/catalog.svg#sliders"/></svg> Filters</h3><button class="text-action" type="reset" form="filters">Reset filters</button></div>
+          <form id="filters" aria-describedby="filter-error">
+            <fieldset><legend>Hotel name</legend><input name="name" aria-label="Hotel name" type="search" placeholder="Search by name"></fieldset>
+            <fieldset><legend>Nightly price (USD)</legend><div class="price-fields"><label>Min<input type="number" name="minPrice" min="0" step="1" placeholder="$0" inputmode="numeric"></label><label>Max<input type="number" name="maxPrice" min="0" step="1" placeholder="Any" inputmode="numeric"></label></div><p id="filter-error" class="form-error" role="alert" hidden></p></fieldset>
+            <fieldset><legend>Guest rating</legend><select name="rating" aria-label="Minimum guest rating"><option value="0">Any rating</option><option value="4.7">4.7 and above</option><option value="4.8">4.8 and above</option><option value="4.9">4.9 and above</option><option value="5">5.0 only</option></select></fieldset>
+            <fieldset><legend>Property type</legend><div class="check-list" data-types></div></fieldset>
+            <fieldset><legend>Facilities</legend><div class="check-list" data-amenities></div></fieldset>
+            <fieldset><legend>Availability</legend><label class="check-field"><input type="checkbox" name="available"> Available stays only</label></fieldset>
+          </form>
+        </aside>
+        <div class="results-body">
+          <div class="empty-state" id="no-results" hidden>
+            <div class="empty-icon"><svg aria-hidden="true"><use href="../assets/icons/catalog.svg#search"/></svg></div>
+            <h3>No stays match your search</h3>
+            <p>Try a different destination, fewer guests, or a wider nightly price range.</p>
+            <button type="button" class="action primary" id="clear-search">Clear search and filters</button>
+          </div>
+          <div class="hotel-grid" data-hotel-grid></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="catalog-footer">
+    <div class="wrap footer-inner">
+      <a class="catalog-brand" href="../index.html">Luxury<span>Stays</span></a>
+      <p>Coursework demonstration. Properties, reviews, rates and availability are fictional. Photos are illustrative.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="explore.html" data-catalog-link="explore.html">Explore Hotels <span aria-hidden="true">↗</span></a>
+        <a href="manage-hotels.html">Manage Hotels</a>
+        <a href="help.html">Help Center</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+    </div>
+  </footer>
+  <p class="sr-only" data-announcement role="status"></p>
+</body>
+</html>

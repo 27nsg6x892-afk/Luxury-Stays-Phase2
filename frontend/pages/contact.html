@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Save and review fictional guest support messages in Luxury Stays.">
+  <title>Contact Us | Luxury Stays</title>
+  <link rel="icon" href="../assets/icons/catalog-mark.svg" type="image/svg+xml">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/catalog.css">
+  <script type="module" src="../js/catalog.js"></script>
+  <link rel="stylesheet" href="../css/support.css">
+  <script type="module" src="../js/support.js"></script>
+</head>
+<body data-page="contact">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="catalog-brand" href="../index.html" aria-label="Luxury Stays home">
+        <svg aria-hidden="true"><use href="../assets/icons/catalog.svg#spark"/></svg> Luxury<span>Stays</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="explore.html" data-catalog-link="explore.html">Explore Hotels</a>
+        <a class="favorites-nav" href="favorites.html" data-catalog-link="favorites.html">
+          <svg aria-hidden="true"><use href="../assets/icons/catalog.svg#heart"/></svg><span>Favorites</span><span class="nav-count" data-favorite-count>0</span>
+        </a>
+      </nav>
+      <button class="theme-switch" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg class="moon" aria-hidden="true"><use href="../assets/icons/home.svg#moon"/></svg>
+        <svg class="sun" aria-hidden="true"><use href="../assets/icons/home.svg#sun"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="support-hero contact-hero" aria-labelledby="contact-title">
+      <div class="wrap support-intro">
+        <p class="eyebrow"><span></span> GUEST RELATIONS</p>
+        <h1 id="contact-title">Contact Us</h1>
+        <p>Questions about a stay, a reservation, or your demo account?</p>
+        <a class="action hero-link" href="help.html">Visit the Help Center <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+    <div class="wrap support-content">
+      <div class="contact-layout">
+        <section class="support-panel contact-form-panel" aria-labelledby="message-title">
+          <h2 id="message-title">Send a message</h2>
+          <p>Use fictional details. Requests are saved in this browser only.</p>
+          <button type="button" class="text-action" id="use-demo-profile" hidden>Use my demo profile</button>
+          <form id="contact-form" novalidate autocomplete="off">
+            <div class="contact-fields">
+              <div class="contact-field">
+                <label for="contact-name">Full name</label>
+                <input id="contact-name" name="fullName" required minlength="2" maxlength="80" aria-describedby="name-error" placeholder="Avery Example">
+                <span class="field-error" id="name-error" hidden></span>
+              </div>
+              <div class="contact-field">
+                <label for="contact-email">Email address</label>
+                <input id="contact-email" type="email" name="email" required maxlength="84" aria-describedby="email-error" placeholder="avery@example.com">
+                <span class="field-error" id="email-error" hidden></span>
+              </div>
+              <div class="contact-field">
+                <label for="contact-subject">Subject</label>
+                <input id="contact-subject" name="subject" required minlength="4" maxlength="100" aria-describedby="subject-error" placeholder="How can we help?">
+                <span class="field-error" id="subject-error" hidden></span>
+              </div>
+              <div class="contact-field">
+                <label for="contact-category">Message category</label>
+                <select id="contact-category" name="category" required aria-describedby="category-error">
+                  <option value="">Choose a category</option>
+                  <option value="booking">Booking and reservations</option>
+                  <option value="payment">Payment and pricing</option>
+                  <option value="changes">Modification and cancellation</option>
+                  <option value="facilities">Hotel facilities</option>
+                  <option value="account">Account management</option>
+                  <option value="general">General questions</option>
+                </select>
+                <span class="field-error" id="category-error" hidden></span>
+              </div>
+              <div class="contact-field contact-wide">
+                <label for="contact-reference">Booking reference (optional)</label>
+                <input id="contact-reference" name="reference" maxlength="39" aria-describedby="reference-error" placeholder="LS-…">
+                <span class="field-error" id="reference-error" hidden></span>
+              </div>
+              <div class="contact-field contact-wide">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" name="message" rows="5" required minlength="10" maxlength="1500" aria-describedby="message-error" placeholder="Tell us what would help with your demo stay."></textarea>
+                <span class="field-error" id="message-error" hidden></span>
+              </div>
+            </div>
+            <p class="support-note">Use an example.com, example.net, or example.org email. Leave out payment details and personal information.</p>
+            <p id="contact-error" class="form-error" role="alert" hidden></p>
+            <button class="action primary" type="submit">Save demo request <span aria-hidden="true">→</span></button>
+            <p id="contact-success" class="support-success" role="status" hidden></p>
+          </form>
+        </section>
+        <aside class="support-panel contact-aside" aria-labelledby="guest-desk-title">
+          <p class="eyebrow"><span></span> DEMONSTRATION ONLY</p>
+          <h2 id="guest-desk-title">Guest services desk</h2>
+          <dl>
+            <dt>Example email</dt><dd>guestcare@example.com</dd>
+            <dt>Example phone</dt><dd>+1 202-555-0147</dd>
+            <dt>Example service hours</dt><dd>Monday–Friday<br>09:00–17:00 Cairo time</dd>
+          </dl>
+          <p>These details are fictional. The desk does not receive messages.</p>
+          <a class="action secondary" href="#requests">View saved requests</a>
+        </aside>
+      </div>
+      <section class="support-panel support-requests" id="requests" aria-labelledby="requests-title">
+        <div><h2 id="requests-title">Saved support requests</h2><p id="ticket-scope"></p></div>
+        <p id="tickets-empty">No demo requests have been saved for this view.</p>
+        <p id="tickets-error" class="form-error" hidden>Saved requests are unavailable because browser storage could not be read.</p>
+        <div id="support-tickets"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="catalog-footer">
+    <div class="wrap footer-inner">
+      <a class="catalog-brand" href="../index.html">Luxury<span>Stays</span></a>
+      <p>Coursework demonstration. Properties, reviews, rates and availability are fictional. Photos are illustrative.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="explore.html" data-catalog-link="explore.html">Explore Hotels <span aria-hidden="true">↗</span></a>
+        <a href="help.html">Help Center</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+    </div>
+  </footer>
+  <p class="sr-only" data-announcement role="status"></p>
+</body>
+</html>

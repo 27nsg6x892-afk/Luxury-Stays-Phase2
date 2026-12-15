@@ -1,0 +1,113 @@
+.support-hero {
+  color: #fff9ec;
+  background: #223429;
+  background-position: center;
+  background-size: cover;
+}
+
+.contact-hero {
+  background-image: linear-gradient(90deg, #17251eee, #17251e45),
+    url("../assets/images/catalog/lakeside-banner.webp");
+}
+
+.help-hero {
+  background-image: linear-gradient(90deg, #17251ef5, #17251e66),
+    url("../assets/images/catalog/como-villa.webp");
+  background-position: center 45%;
+}
+
+.support-intro { padding-block: 55px 62px; }
+.support-intro .eyebrow { color: #efd0a1; }
+.support-intro h1 { margin: 8px 0 11px; }
+.support-intro > p:last-of-type { max-width: 42ch; color: #f5ecdb; }
+.support-intro .hero-link { margin-top: 18px; }
+.support-content { padding-block: 32px 64px; }
+.contact-layout, .help-layout { display: grid; gap: 20px; align-items: start; }
+.contact-layout { grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr); }
+.help-layout { grid-template-columns: minmax(235px, 1fr) minmax(0, 2.7fr); }
+
+.support-panel {
+  min-width: 0;
+  padding: clamp(15px, 3vw, 30px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+.support-panel h2 { font-size: clamp(1.55rem, 3vw, 2.35rem); margin-bottom: 9px; }
+.support-panel p, .support-note { color: var(--muted); }
+.support-panel .form-error, .field-error { color: #9a2c20; }
+[data-theme="dark"] .support-panel .form-error, [data-theme="dark"] .field-error { color: #ffc0af; }
+#use-demo-profile { margin-top: 9px; }
+#contact-form { margin-top: 14px; }
+.contact-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.contact-wide { grid-column: 1 / -1; }
+.contact-field, .faq-search { display: grid; align-content: start; gap: 5px; font-size: 13px; font-weight: 800; }
+.contact-field label { cursor: pointer; }
+.contact-fields input, .contact-fields select, .contact-fields textarea, .faq-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 43px;
+  padding: 8px 10px;
+  border: 1px solid var(--field-border);
+  border-radius: 5px;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 600 14px var(--sans);
+}
+.contact-fields textarea { resize: vertical; }
+.contact-fields [aria-invalid="true"] { border-color: #b45242; }
+.field-error { font-size: 12px; }
+.support-note { margin-block: 13px; font-size: 12px; }
+#contact-error { margin-bottom: 10px; }
+.support-panel .support-success {
+  margin-top: 12px;
+  padding: 10px;
+  border-left: 3px solid var(--accent);
+  background: var(--soft);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.contact-aside h2 { margin-top: 8px; }
+.contact-aside dt { color: var(--accent); font-size: 12px; font-weight: 850; }
+.contact-aside dd { margin-bottom: 13px; }
+.contact-aside .action { margin-top: 15px; }
+.support-requests { margin-top: 20px; scroll-margin-top: 15px; }
+#tickets-empty, #tickets-error { margin-top: 10px; }
+.ticket-card { margin-top: 11px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 7px; overflow-wrap: anywhere; }
+.ticket-card summary { cursor: pointer; font-weight: 850; }
+.ticket-card p { margin-top: 7px; }
+.ticket-card .ticket-message { color: var(--ink); white-space: pre-wrap; }
+.topic-buttons { display: grid; gap: 5px; margin-block: 13px; }
+.topic-button {
+  min-height: 41px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  font-size: 13px;
+  font-weight: 750;
+  transition: background-color .18s, border-color .18s;
+}
+.topic-button:hover, .topic-button[aria-pressed="true"] { background: var(--soft); border-color: var(--accent); }
+.topic-button[aria-pressed="true"] { color: var(--accent); }
+.faq-search { margin-top: 15px; }
+#faq-count { margin-block: 8px; font-size: 13px; }
+.support-faq { display: grid; gap: 8px; }
+.support-faq details { padding: 11px 14px; border: 1px solid var(--line); border-radius: 6px; }
+.support-faq details[open] { background: var(--soft); }
+.support-faq summary { cursor: pointer; font-weight: 800; }
+.support-faq details p { padding-top: 7px; }
+#faq-empty { min-height: 160px; }
+
+@media (max-width: 760px) {
+  .contact-layout, .help-layout { grid-template-columns: 1fr; }
+  .topic-buttons { display: flex; flex-wrap: wrap; }
+  .support-intro { padding-block: 42px 48px; }
+}
+@media (max-width: 430px) {
+  .contact-fields { grid-template-columns: 1fr; }
+}

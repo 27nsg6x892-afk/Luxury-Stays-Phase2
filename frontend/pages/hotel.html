@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore rooms, amenities, and simulated availability for a Luxury Stays property.">
+  <title>Hotel Details | Luxury Stays</title>
+  <link rel="icon" href="../assets/icons/catalog-mark.svg" type="image/svg+xml">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/catalog.css">
+  <link rel="stylesheet" href="../css/booking.css">
+  <script type="module" src="../js/catalog.js"></script>
+</head>
+<body data-page="hotel">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="catalog-brand" href="../index.html" aria-label="Luxury Stays home">
+        <svg aria-hidden="true"><use href="../assets/icons/catalog.svg#spark"/></svg> Luxury<span>Stays</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="explore.html" data-catalog-link="explore.html">Explore Hotels</a>
+        <a class="favorites-nav" href="favorites.html" data-catalog-link="favorites.html">
+          <svg aria-hidden="true"><use href="../assets/icons/catalog.svg#heart"/></svg><span>Favorites</span><span class="nav-count" data-favorite-count>0</span>
+        </a>
+      </nav>
+      <button class="theme-switch" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg class="moon" aria-hidden="true"><use href="../assets/icons/home.svg#moon"/></svg>
+        <svg class="sun" aria-hidden="true"><use href="../assets/icons/home.svg#sun"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap hotel-load-status" data-hotel-status hidden><span role="status"></span> <button class="action secondary" type="button" hidden>Retry</button></div>
+    <div class="wrap property-page">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="explore.html" data-property-back>Explore Hotels</a><span aria-hidden="true">/</span><span aria-current="page" data-crumb>Hotel Details</span></nav>
+      <div data-property hidden>
+        <header class="property-top">
+          <div><p class="eyebrow"><span></span><span class="property-kicker" data-property-type></span></p><h1 data-property-name></h1><p class="property-meta"><span data-property-location></span><a href="#guest-reviews" data-property-rating></a></p></div>
+          <button class="action secondary property-save" type="button" data-save-property><svg aria-hidden="true"><use href="../assets/icons/catalog.svg#heart"/></svg><span>Save property</span></button>
+        </header>
+        <div class="property-gallery" data-gallery></div>
+        <nav class="property-jumps" aria-label="Property sections"><a href="#overview">Overview</a><a href="#rooms">Rooms</a><a href="#guest-reviews">Reviews</a><a href="#policies">Policies</a></nav>
+        <div class="property-layout">
+          <aside class="booking-sidebar" aria-labelledby="stay-title">
+            <p class="eyebrow"><span></span> STAY PLANNER</p><h2 id="stay-title">Plan your stay</h2>
+            <p class="starting-price" data-property-price></p>
+            <form id="property-stay" novalidate>
+              <div class="stay-fields">
+              <label>Check-in<input type="date" name="checkIn" required></label>
+              <label>Check-out<input type="date" name="checkOut" required></label>
+              <label>Adults<select name="adults">
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                </select></label>
+              <label>Children<select name="children">
+                  <option value="0">0</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                </select></label>
+            </div>
+              <p class="form-error" data-stay-error role="alert" hidden></p>
+              <button class="action secondary" type="submit">Check availability</button>
+            </form>
+            <p class="muted" data-stay-availability role="status"></p>
+            <a class="action primary" href="#rooms">Choose a room <span aria-hidden="true">↓</span></a>
+          </aside>
+          <div class="property-content">
+            <section id="overview"><h2>About the stay</h2><p data-property-description></p><h3>Facilities and amenities</h3><ul class="amenity-list" data-property-amenities></ul></section>
+            <section id="rooms"><h2>Rooms and suites</h2><p class="muted">Rates and availability are simulated. Select one room for your group.</p><div class="room-list" data-room-list></div></section>
+            <section id="guest-reviews"><h2>Guest reviews</h2><p class="muted">The ratings and reviews below are fictional examples.</p><div class="sample-reviews" data-review-list></div></section>
+            <section id="policies"><h2>Property policies</h2><dl class="policy-list" data-policy-list></dl></section>
+          </div>
+        </div>
+        <section class="related-section" aria-labelledby="related-title"><h2 id="related-title">More stays nearby</h2><div class="related-grid" data-related></div></section>
+      </div>
+      <div class="empty-state" data-missing-property hidden><h1>Property unavailable</h1><p>This property ID does not match the demo catalog.</p><a class="action primary" href="explore.html" data-catalog-link="explore.html">Explore Hotels</a></div>
+    </div>
+    <dialog class="gallery-viewer" aria-labelledby="gallery-title">
+      <header><h2 id="gallery-title">Property gallery</h2><button class="action secondary" type="button" data-gallery-close autofocus>Close <span aria-hidden="true">×</span></button></header>
+      <figure><img data-gallery-image alt=""><figcaption data-gallery-caption aria-live="polite"></figcaption></figure>
+      <div class="gallery-controls"><button class="action secondary" type="button" data-gallery-prev>← Previous</button><button class="action secondary" type="button" data-gallery-next>Next →</button></div>
+    </dialog>
+  </main>
+  <footer class="catalog-footer">
+    <div class="wrap footer-inner">
+      <a class="catalog-brand" href="../index.html">Luxury<span>Stays</span></a>
+      <p>Coursework demonstration. Properties, reviews, rates and availability are fictional. Photos are illustrative.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="explore.html" data-catalog-link="explore.html">Explore Hotels <span aria-hidden="true">↗</span></a>
+        <a href="help.html">Help Center</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+    </div>
+  </footer>
+  <p class="sr-only" data-announcement role="status"></p>
+</body>
+</html>

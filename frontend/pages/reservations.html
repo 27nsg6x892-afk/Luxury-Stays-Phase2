@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find a luxury hotel, private villa or island retreat in the Luxury Stays demonstration catalog.">
+  <title>My Reservations | Luxury Stays</title>
+  <link rel="icon" href="../assets/icons/catalog-mark.svg" type="image/svg+xml">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/catalog.css">
+  <link rel="stylesheet" href="../css/account.css">
+  <script type="module" src="../js/catalog.js"></script>
+  <script type="module" src="../js/reservations.js"></script>
+</head>
+<body data-page="reservations">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="catalog-brand" href="../index.html" aria-label="Luxury Stays home">
+        <svg aria-hidden="true"><use href="../assets/icons/catalog.svg#spark"/></svg> Luxury<span>Stays</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="explore.html" data-catalog-link="explore.html">Explore Hotels</a>
+        <a class="favorites-nav" href="favorites.html" data-catalog-link="favorites.html">
+          <svg aria-hidden="true"><use href="../assets/icons/catalog.svg#heart"/></svg><span>Favorites</span><span class="nav-count" data-favorite-count>0</span>
+        </a>
+      </nav>
+      <button class="theme-switch" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg class="moon" aria-hidden="true"><use href="../assets/icons/home.svg#moon"/></svg>
+        <svg class="sun" aria-hidden="true"><use href="../assets/icons/home.svg#sun"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap hotel-load-status" data-hotel-status hidden><span role="status"></span> <button class="action secondary" type="button" hidden>Retry</button></div>
+<div class="wrap account-page">
+  <header class="account-banner"><div><p class="eyebrow">YOUR STAYS</p><h1>My Reservations</h1><p>Review or manage your fictional stays.</p></div><button class="action secondary" id="link-guest" type="button" hidden>Link a guest booking</button><a class="action secondary" id="reservation-sign-in" href="login.html?next=reservations.html" hidden>Sign in to demo account</a></header>
+  <p class="account-muted" data-legacy-reservations hidden>Earlier browser-only bookings remain in this browser. They were not imported into the new reservation list.</p>
+  <div class="reservation-filters"><label>Search reservations<input id="reservation-search" type="search" placeholder="Reference or property name"></label>
+  <label for="reservation-status">Status<select id="reservation-status"><option value="all">All reservations</option><option value="upcoming">Upcoming</option><option value="past">Past</option><option value="cancelled">Cancelled</option></select></label>
+  <label>Sort by<select id="reservation-sort"><option value="new">Latest check-in</option><option value="old">Earliest check-in</option></select></label></div>
+  <p class="reservation-count" data-reservation-count role="status"></p><div class="reservation-list" data-reservations></div>
+  <div class="empty-state" data-empty hidden><h2 data-empty-title>No reservations yet</h2><p>Explore stays or link an existing guest booking.</p><a class="action primary" href="explore.html">Explore Hotels</a></div>
+  <dialog id="claim-dialog" aria-labelledby="claim-title"><h2 id="claim-title">Link a guest booking</h2><p>This links one unclaimed booking to your active demo account. It will no longer appear as a guest booking.</p>
+    <form id="claim-form"><label>Booking reference<input name="reference" required maxlength="45" placeholder="LS-…"></label><label class="inline-check"><input type="checkbox" required> I confirm this is my demo guest reservation.</label>
+    <p class="form-error" data-error role="alert" hidden></p><div class="dialog-actions"><button type="button" class="action secondary" data-close>Back</button><button class="action primary" type="submit">Link booking</button></div></form>
+  </dialog>
+  <dialog id="modify-dialog" aria-labelledby="modify-title"><h2 id="modify-title">Modify reservation</h2><p class="account-muted">Changes apply to this demonstration only.</p>
+    <form id="modify-form" novalidate><label for="modify-room">Room<select id="modify-room" name="room"></select></label><div class="account-fields">
+    <label>Check-in<input type="date" name="checkIn" required></label><label>Check-out<input type="date" name="checkOut" required></label>
+    <label>Adults<select name="adults">
+                  <option>1</option>
+                  <option>2</option>
+                  <option>3</option>
+                  <option>4</option>
+                  <option>5</option>
+                  <option>6</option>
+                </select></label><label>Children<select name="children">
+                  <option>0</option>
+                  <option>1</option>
+                  <option>2</option>
+                  <option>3</option>
+                  <option>4</option>
+                  <option>5</option>
+                </select></label></div>
+    <p data-before></p><p data-after role="status"></p><label class="inline-check" data-remove-promo hidden><input type="checkbox" name="removePromo"> Remove the ineligible promotion</label>
+    <p class="form-error" data-error role="alert" hidden></p><div class="dialog-actions"><button type="button" class="action secondary" data-close>Back</button><button type="submit" class="action primary">Confirm changes</button></div></form>
+  </dialog>
+  <dialog id="cancel-dialog" aria-labelledby="cancel-title"><h2 id="cancel-title">Cancel this reservation?</h2><p data-cancel-reference></p><p>Cancelled bookings stay in your history. This demonstration records the cancellation without a payment or refund.</p>
+    <form id="cancel-form"><label>Fictional reason (optional)<textarea name="reason" maxlength="200" rows="2"></textarea></label><p class="form-error" data-error role="alert" hidden></p>
+    <div class="dialog-actions"><button type="button" class="action secondary" data-close>Keep reservation</button><button type="submit" class="action primary">Cancel reservation</button></div></form>
+  </dialog>
+</div>
+  <div class="toast" role="status" hidden data-toast></div>
+  </main>
+  <footer class="catalog-footer">
+    <div class="wrap footer-inner">
+      <a class="catalog-brand" href="../index.html">Luxury<span>Stays</span></a>
+      <p>Coursework demonstration. Properties, reviews, rates and availability are fictional. Photos are illustrative.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="explore.html" data-catalog-link="explore.html">Explore Hotels <span aria-hidden="true">↗</span></a>
+        <a href="help.html">Help Center</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+    </div>
+  </footer>
+  <p class="sr-only" data-announcement role="status"></p>
+</body>
+</html>

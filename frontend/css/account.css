@@ -1,0 +1,57 @@
+.auth-layout { display: grid; grid-template-columns: 1.1fr 1fr; margin-block: 48px 65px; max-width: 1100px; border: 1px solid var(--line); border-radius: 13px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+.auth-photo { display: grid; align-items: end; min-height: 530px; padding: clamp(23px, 4vw, 50px); color: #fff9ec; background: linear-gradient(0deg,#17241cf2,transparent 75%), url("../assets/images/catalog/como-villa.webp") center / cover; }
+.register-photo { background-image: linear-gradient(0deg,#17241cf2,transparent 75%),url("../assets/images/catalog/bali-villa.webp"); }
+.auth-photo h2 { margin: 8px 0; }
+.auth-photo .eyebrow, .account-banner .eyebrow { color: #efd0a1; }
+.auth-form { display: grid; align-content: center; gap: 13px; padding: clamp(22px, 4vw, 53px); }
+.auth-form h1, .account-banner h1 { font-size: clamp(2.25rem, 5vw, 4.1rem); }
+.auth-form > p:not(.eyebrow), .account-panel > p, .account-muted { color: var(--muted); }
+.auth-form form, .account-panel form, dialog form { display: grid; gap: 12px; margin-top: 10px; }
+.auth-links, .account-actions, .dialog-actions, .reservation-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.account-fields, .reservation-filters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.auth-form label, .account-panel label, .reservation-filters label, dialog label { display: grid; gap: 4px; min-width: 0; font-size: 13px; font-weight: 750; color: var(--muted); }
+.auth-form input:not([type=checkbox]), .account-panel input, .account-panel select, .reservation-filters input, .reservation-filters select, dialog input:not([type=checkbox]), dialog select, dialog textarea {
+  width: 100%; min-width: 0; min-height: 42px; padding: 8px; border: 1px solid var(--field-border); border-radius: 5px; color: var(--ink); background: var(--canvas); font: 600 14px var(--sans);
+}
+label.inline-check { display: flex; align-items: baseline; gap: 8px; }
+.inline-check input { accent-color: var(--accent); }
+.auth-form > .text-action { justify-self: start; }
+.account-page { margin-block: 32px 68px; }
+.account-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 23px; padding: clamp(20px,4vw,46px); border-radius: 10px; color: #fff9ec; background: linear-gradient(90deg,#18251cf5,#18251c80),url("../assets/images/catalog/lakeside-banner.webp") center / cover; }
+.account-banner h1 { margin: 5px 0 7px; overflow-wrap: anywhere; }
+.account-banner > button { margin-left: auto; }
+.account-avatar { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border: 1px solid #e2c38e; border-radius: 50%; color: #e2c38e; font: 650 1.65rem var(--serif); }
+.account-layout { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 2fr); gap: 18px; align-items: start; }
+.account-panel { padding: clamp(17px,3vw,28px); background: var(--surface); border: 1px solid var(--line); border-radius: 9px; box-shadow: var(--shadow); }
+.account-panel h2 { margin-bottom: 9px; font-size: 1.8rem; }
+.account-stats { margin: 12px 0; }
+.account-stats > div { display: flex; justify-content: space-between; gap: 6px; border-bottom: 1px solid var(--line); padding-block: 6px; }
+.account-stats dd { font-weight: 850; }
+.theme-field { max-width: 240px; }
+.reservation-filters { grid-template-columns: minmax(0,2fr) repeat(2,minmax(0,1fr)); padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 9px; }
+.reservation-count { margin: 12px 0; color: var(--muted); }
+.reservation-list { display: grid; gap: 13px; }
+.reservation-card { display: grid; grid-template-columns: minmax(164px,25%) minmax(0,1fr); overflow: hidden; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+.reservation-card > img { height: 100%; min-height: 182px; }
+.reservation-photo-placeholder { display: grid; place-items: center; min-height: 145px; padding: 1rem; background: var(--surface); color: var(--muted); }
+.reservation-body { display: grid; gap: 6px; padding: 15px; }
+.reservation-body h2 { font-size: 1.65rem; }
+.reservation-body .reference-label { color: var(--accent); overflow-wrap: anywhere; font-size: 12px; font-weight: 800; }
+.reservation-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 13px; color: var(--muted); }
+.reservation-badge { border-radius: 99px; background: var(--soft); color: var(--accent); padding: 3px 9px; font-size: 12px; font-weight: 850; }
+dialog { width: min(calc(100% - 26px),530px); max-height: 90vh; overflow: auto; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--ink); padding: clamp(16px,4vw,24px); box-shadow: var(--shadow); }
+dialog::backdrop { background: #101810a5; }
+dialog h2 { font-size: 1.8rem; margin-bottom: 7px; }
+dialog .dialog-actions { justify-content: flex-end; }
+.toast { position: fixed; z-index: 10; right: 18px; bottom: 18px; max-width: min(380px,calc(100% - 36px)); background: var(--button); color: var(--button-text); padding: 13px 17px; border-radius: 7px; box-shadow: var(--shadow); font-weight: 750; }
+@media (max-width: 730px) {
+  .auth-layout, .account-layout { grid-template-columns: 1fr; }
+  .auth-photo { min-height: 205px; }
+  .auth-layout { margin-block: 22px 45px; }
+}
+@media (max-width: 500px) {
+  .account-fields, .reservation-card { grid-template-columns: 1fr; }
+  .reservation-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .reservation-filters label:first-child { grid-column: 1 / -1; }
+  .reservation-card > img { height: 145px; min-height: 0; }
+}

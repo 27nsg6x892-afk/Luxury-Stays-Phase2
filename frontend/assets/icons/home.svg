@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="service" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4H6v25h16V15M9 7h8m-8 4h6m-6 4h4m-4 4h4m-4 4h3m-3 3h9M16 17l-1 6 5-4L30 8l-4-4Z"/><path d="m22 8 4 4m-7-8 3-3m6 16 3-3"/></g></symbol>
+  <symbol id="laundry" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 5h26v21H3zm0 15 5 3h16l5-3M5 26v4m22-4v4M13 5v11l4-2 4 2V5M7 8h3"/></g></symbol>
+  <symbol id="concierge" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 4h28M2 28h28M5 4v24m22-24v24M16 4v24M8 7h5v18H8zm11 0h5v18h-5zM11 15v3m10-3v3"/></g></symbol>
+  <symbol id="spa" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2 14h18v10H2zm3 10v3m12-3v3m-12-9h8m9-5 3-4 3 4v11h-6zm4-6V5m-10 9v-3"/></g></symbol>
+  <symbol id="award" viewBox="0 0 64 64"><path fill="currentColor" d="m32 15 5.2 10.6L49 27.3l-8.5 8.3 2 11.7-10.5-5.5-10.5 5.5 2-11.7-8.5-8.3 11.8-1.7Z"/><g id="award-leaves" fill="currentColor"><path d="M21 59C1 49-1 22 14 6l1 1C1 23 4 48 22 57Z"/><path d="M8 19C5 13 8 8 12 5c1 5-1 10-4 14Zm2-4c3-5 7-6 11-5-1 4-5 7-11 5ZM5 28C0 23 1 18 4 14c3 4 3 9 1 14Zm1-3c2-5 5-7 10-7-1 4-4 7-10 7Zm0 14c-6-4-7-9-5-14 4 3 6 8 5 14Zm1-4c1-5 4-8 8-9 0 5-3 8-8 9Zm3 14c-7-2-9-7-9-12 5 1 8 6 9 12Zm0-5c0-5 2-8 6-10 1 5-1 8-6 10Zm7 12C9 56 5 53 4 48c6 0 9 3 13 8Zm-2-4c-2-5-1-9 3-12 2 5 1 9-3 12Zm9 7c-5 3-11 3-15-1 5-2 10-2 15 1Z"/></g><use href="#award-leaves" transform="translate(64) scale(-1 1)"/></symbol>
+  <symbol id="google" viewBox="0 0 48 48">
+    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.2 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/>
+    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.22 5.48-4.74 7.18l7.73 6C44.44 38.04 46.98 31.9 46.98 24.55Z"/>
+    <path fill="#FBBC05" d="M10.53 28.59A14.3 14.3 0 0 1 9.5 24c0-1.6.37-3.14 1.03-4.59l-7.98-6.19A24 24 0 0 0 0 24c0 3.87.93 7.53 2.55 10.78Z"/>
+    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.5 42.62 14.62 48 24 48Z"/>
+  </symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 5 7 12 7 12s7-7 7-12a7 7 0 0 0-7-7Zm0 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3 3 5c-2 3 4 11 7 13s7 4 9 3l2-3-5-4-2 2c-3-1-5-3-6-6l2-2Z"/></symbol>
+  <symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9h4v12H4zm2-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm4 6h4v2c1-2 2-2 4-2 3 0 3 2 3 5v7h-4v-7c0-2-3-2-3 0v7h-4z"/></symbol>
+  <symbol id="instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></symbol>
+  <symbol id="facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M14 22v-9h3l.5-4H14V7c0-1 .4-2 2-2h2V2h-3c-4 0-5 2-5 5v2H7v4h3v9Z"/></symbol>
+</svg>
